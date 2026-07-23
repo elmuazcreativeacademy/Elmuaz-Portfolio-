@@ -1,0 +1,150 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --color-brand-navy: #08113D;
+  --color-brand-orange: #F7931A;
+  --color-brand-light-gray: #F5F5F5;
+  --color-brand-white: #FFFFFF;
+  
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Inter", ui-sans-serif, system-ui, sans-serif;
+  
+  --shadow-card-shadow: 0 4px 20px rgba(8, 17, 61, 0.08);
+}
+
+@layer base {
+  html, body {
+    @apply antialiased text-brand-navy bg-brand-light-gray dark:text-gray-100 dark:bg-slate-900 scroll-smooth font-sans transition-colors duration-300;
+  }
+  
+  html {
+    scroll-padding-top: 76px;
+  }
+
+  @media (min-width: 768px) {
+    html {
+      scroll-padding-top: 90px;
+    }
+  }
+  
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: radial-gradient(var(--color-brand-navy) 0.5px, transparent 0.5px);
+    background-size: 20px 20px;
+    opacity: 0.05;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .dark body::before {
+    background-image: radial-gradient(#ffffff 0.5px, transparent 0.5px);
+    opacity: 0.05;
+  }
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.dark .glass {
+  background: rgba(30, 41, 59, 0.7);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.navy-gradient {
+  background: linear-gradient(135deg, #08113D 0%, #1a2a7c 100%);
+}
+
+.dark .navy-gradient {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+}
+
+.dot-grid {
+  background-image: radial-gradient(#08113D 0.5px, transparent 0.5px);
+  background-size: 20px 20px;
+  opacity: 0.1;
+}
+
+.dark .dot-grid {
+  background-image: radial-gradient(#ffffff 0.5px, transparent 0.5px);
+  opacity: 0.05;
+}
+
+.glass-card {
+  @apply bg-white dark:bg-slate-800 rounded-3xl shadow-card-shadow dark:shadow-none dark:border dark:border-slate-700 p-6 flex flex-col transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl dark:hover:shadow-[0_8px_30px_rgb(0,0,0,0.5)];
+}
+
+.glass-nav {
+  @apply bg-white dark:bg-slate-900 shadow-md border-b border-gray-200 dark:border-slate-800 z-50 transition-colors duration-300;
+}
+
+@media print {
+  /* Hide unnecessary elements for printing */
+  nav, footer, #contact, #home, .whatsapp-button, .scroll-progress {
+    display: none !important;
+  }
+
+  /* Specific hiding using classes if IDs are not present */
+  [aria-label="Chat on WhatsApp"], .fixed.top-0.h-1\.5 {
+    display: none !important;
+  }
+
+  /* Reset layout and backgrounds */
+  body, .glass-card, .navy-gradient {
+    background: white !important;
+    color: black !important;
+    box-shadow: none !important;
+    border: 1px solid #ddd !important;
+  }
+
+  .dark body, .dark .glass-card, .dark .navy-gradient {
+    background: white !important;
+    color: black !important;
+  }
+  
+  /* Reset text colors */
+  h1, h2, h3, h4, h5, h6, p, span, a, div {
+    color: black !important;
+  }
+
+  /* Remove all transition and animation */
+  *, *::before, *::after {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  /* Control page breaks */
+  section, .glass-card {
+    page-break-inside: avoid;
+    break-inside: avoid;
+    margin-bottom: 2rem !important;
+  }
+
+  /* Ensure portfolio grid displays properly */
+  .grid {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 1rem !important;
+  }
+  
+  .grid > div {
+    flex: 1 1 45% !important;
+  }
+
+  /* Hide filter tabs in portfolio for print */
+  .flex.justify-center.flex-wrap.gap-2.mb-12 {
+    display: none !important;
+  }
+}

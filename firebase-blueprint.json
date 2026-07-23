@@ -1,0 +1,54 @@
+{
+  "collections": {
+    "projects": {
+      "description": "Portfolio projects to be displayed in the work section.",
+      "fields": {
+        "title": {
+          "type": "string",
+          "description": "The title of the project."
+        },
+        "category": {
+          "type": "string",
+          "description": "The category of the project (e.g., Graphic Design, Video)."
+        },
+        "description": {
+          "type": "string",
+          "description": "A description of the project."
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "The URL of the project image."
+        },
+        "createdAt": {
+          "type": "timestamp",
+          "description": "When the project was added."
+        }
+      },
+      "rules": {
+        "read": "true",
+        "write": "request.auth != null"
+      }
+    },
+    "services": {
+      "description": "Services offered by Elmuaz Design Services.",
+      "fields": {
+        "title": {
+          "type": "string",
+          "description": "The title of the service."
+        },
+        "description": {
+          "type": "string",
+          "description": "A description of the service."
+        },
+        "icon": {
+          "type": "string",
+          "description": "The name of the Lucide icon to use."
+        }
+      },
+      "rules": {
+        "read": "true",
+        "write": "request.auth != null"
+      }
+    }
+  }
+}

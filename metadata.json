@@ -1,0 +1,6 @@
+{
+  "name": "Elmuaz Design Services",
+  "description": "Modern, premium portfolio website for Elmuaz Design Services offering graphic design, video editing, and web development.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
